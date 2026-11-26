@@ -48,9 +48,10 @@
   .site-header .container{display:flex;align-items:center;justify-content:space-between;height:68px}
   .wordmark{font-weight:800;font-size:1.35rem;text-decoration:none;opacity:0;transition:opacity .3s ease}
   .site-header.scrolled .wordmark{opacity:1}
-  .vw{display:inline-block;padding:.2em .18em;margin-left:-.12em;--L:.3em;--t:.09em;background:
-    linear-gradient(currentColor,currentColor) 0 0/var(--L) var(--t) no-repeat,linear-gradient(currentColor,currentColor) 0 0/var(--t) var(--L) no-repeat,
-    linear-gradient(currentColor,currentColor) 100% 100%/var(--L) var(--t) no-repeat,linear-gradient(currentColor,currentColor) 100% 100%/var(--t) var(--L) no-repeat}
+  .vw{position:relative;display:inline-block;padding:0 .12em}
+  .vw::before,.vw::after{content:"";position:absolute;width:.26em;height:.26em;border:.07em solid currentColor}
+  .vw::before{left:-.02em;top:-.1em;border-right:0;border-bottom:0}
+  .vw::after{right:-.02em;bottom:.08em;border-left:0;border-top:0}
   .header-actions{display:flex;align-items:center;gap:20px}
   .aa{min-width:44px;height:36px;padding:0 12px;border:1px solid var(--rule);border-radius:18px;background:transparent;font:500 14px 'DM Sans';color:var(--char);cursor:pointer}
   .aa[aria-pressed="true"]{background:var(--char);color:#fff}
