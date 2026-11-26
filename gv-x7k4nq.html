@@ -1,687 +1,333 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GenView</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="apple-touch-icon" href="preview.png">
-
-  <meta name="description" content="Gen Z insight and strategy for organisations that mean it." />
-  <link rel="canonical" href="https://genview.uk/" />
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="GenView" />
-  <meta property="og:description" content="Gen Z insight and strategy for organisations that mean it." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://genview.uk/" />
-  <meta property="og:image" content="https://genview.uk/preview.png" />
-  <meta property="og:image:width" content="1500" />
-  <meta property="og:image:height" content="1500" />
-
-  <!-- Twitter / WhatsApp -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="GenView" />
-  <meta name="twitter:description" content="Gen Z insight and strategy for organisations that mean it." />
-  <meta name="twitter:image" content="https://genview.uk/preview.png" />
-
-  <link rel="stylesheet" href="fonts/leaguespartan.css">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; }
-
-    @font-face {
-      font-family: 'OpenDyslexic';
-      src: url('https://cdn.jsdelivr.net/npm/opendyslexic@latest/OpenDyslexic-Regular.otf') format('opentype');
-      font-weight: normal;
-    }
-    @font-face {
-      font-family: 'OpenDyslexic';
-      src: url('https://cdn.jsdelivr.net/npm/opendyslexic@latest/OpenDyslexic-Bold.otf') format('opentype');
-      font-weight: bold;
-    }
-
-    body {
-      margin: 0;
-      background-color: #adebb3;
-      font-family: 'League Spartan', sans-serif;
-      color: black;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.3s ease;
-    }
-
-    body.dyslexic {
-      background-color: #f8f3e3;
-      font-family: 'OpenDyslexic', sans-serif;
-      letter-spacing: 0.05em;
-      word-spacing: 0.1em;
-      line-height: 1.6;
-    }
-
-    #dyslexia-toggle {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-family: inherit;
-      border: 1px solid rgba(0,0,0,0.25);
-      border-radius: 20px;
-      background: rgba(255,255,255,0.5);
-      color: rgba(0,0,0,0.7);
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-      z-index: 100;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    #dyslexia-toggle:hover {
-      background: rgba(255,255,255,0.8);
-      border-color: rgba(0,0,0,0.4);
-    }
-
-    body.dyslexic #dyslexia-toggle {
-      background: rgba(0,0,0,0.08);
-      border-color: rgba(0,0,0,0.35);
-    }
-
-    html { scroll-behavior: smooth; }
-
-    /* HERO */
-    .hero {
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 0 24px;
-    }
-
-    .hero-brand {
-      font-size: clamp(22px, 3vw, 32px);
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      font-size: clamp(40px, 6.5vw, 82px);
-      font-weight: 700;
-      margin: 0;
-      letter-spacing: -1.5px;
-      line-height: 1.05;
-    }
-
-    .scroll-hint {
-      margin: 40px auto 0;
-      display: flex;
-      justify-content: center;
-      animation: bounce 2s infinite;
-      opacity: 0.4;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-      color: black;
-    }
-
-    .scroll-hint svg { width: 24px; height: 24px; }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50%       { transform: translateY(6px); }
-    }
-
-    /* PANELS */
-    .wrap {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 80px 24px 140px;
-    }
-
-    .panel {
-      border-top: 1px solid rgba(0,0,0,0.15);
-    }
-
-    .panel:last-of-type {
-      border-bottom: 1px solid rgba(0,0,0,0.15);
-    }
-
-    .panel-trigger {
-      width: 100%;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 32px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: inherit;
-      text-align: left;
-      gap: 16px;
-      transition: opacity 0.15s ease;
-    }
-
-    .panel-trigger:hover { opacity: 0.7; }
-
-    .panel-trigger-label {
-      font-size: clamp(17px, 2vw, 22px);
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      flex: 1;
-    }
-
-    .panel-trigger-title {
-      font-size: clamp(17px, 2vw, 22px);
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      line-height: 1.2;
-      flex: 1;
-      text-align: left;
-    }
-
-    /* CTA panels — visually distinct */
-    .panel-cta .panel-trigger-label {
-      font-size: clamp(20px, 2.5vw, 28px);
-      letter-spacing: -1px;
-    }
-
-    .panel-cta .panel-chevron {
-      opacity: 0.7;
-    }
-
-    .panel-divider {
-      border: none;
-      border-top: 2px solid rgba(0,0,0,0.12);
-      margin: 48px 0 0;
-    }
-
-    @media (max-width: 600px) {
-      .panel-body-inner { padding: 0 0 28px; }
-    }
-
-    .panel-chevron {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      opacity: 0.35;
-      transition: transform 0.3s ease, opacity 0.2s ease;
-    }
-
-    .panel.open .panel-chevron {
-      transform: rotate(180deg);
-      opacity: 0.7;
-    }
-
-    .panel-body {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.4s ease;
-    }
-
-    .panel.open .panel-body {
-      max-height: 600px;
-    }
-
-    .panel-body-inner {
-      padding: 0 40px 36px 24px;
-      font-size: clamp(15px, 1.5vw, 18px);
-      line-height: 1.65;
-      color: rgba(0,0,0,0.8);
-    }
-
-    @media (max-width: 600px) {
-      .panel-body-inner { padding: 0 0 28px; }
-    }
-
-    .founder-block {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-
-    .founder-photo {
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-
-    .founder-name {
-      font-size: clamp(20px, 2.2vw, 26px);
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      line-height: 1.1;
-    }
-
-    .founder-role {
-      font-size: 13px;
-      opacity: 0.5;
-      margin-top: 4px;
-    }
-
-    .panel-body-inner p { margin: 0 0 14px; }
-    .panel-body-inner p:last-child { margin: 0; }
-
-    .stat-panel {
-      font-size: clamp(22px, 2.8vw, 36px);
-      font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-
-    .source { font-size: 12px; color: rgba(0,0,0,0.5); margin-bottom: 20px; }
-
-    /* PANELS INTRO */
-    .panels-intro {
-      font-size: clamp(22px, 3vw, 36px);
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      color: black;
-      text-align: center;
-      max-width: 600px;
-      margin: 0 auto 72px;
-      line-height: 1.2;
-    }
-
-    /* CTA */
-    .cta {
-      margin-top: 0;
-      text-align: center;
-    }
-
-    .email-title {
-      font-size: clamp(22px, 3vw, 36px);
-      font-weight: 700;
-      margin-bottom: 12px;
-      letter-spacing: -0.5px;
-    }
-
-    .email-sub { font-size: 16px; color: rgba(0,0,0,0.65); margin-bottom: 28px; }
-
-    .cta-contact { margin-bottom: 32px; }
-
-    .cta-contact a {
-      display: inline-block;
-      font-size: clamp(15px, 1.8vw, 20px);
-      font-weight: 600;
-      color: black;
-      text-decoration: none;
-      border-bottom: 2px solid rgba(0,0,0,0.25);
-      padding-bottom: 2px;
-      margin: 6px 16px;
-      transition: border-color 0.2s ease;
-    }
-
-    .cta-contact a:hover { border-color: black; }
-
-    .cta-divider { font-size: 13px; color: rgba(0,0,0,0.4); margin: 28px 0; }
-
-    /* WORK WITH US BOX */
-    .work-with-us-box {
-      margin-top: 100px;
-      background: none;
-      border: 1px solid rgba(0,0,0,0.15);
-      border-radius: 20px;
-      padding: 64px 48px;
-      text-align: center;
-    }
-
-    .work-with-us-title {
-      font-size: clamp(24px, 3.5vw, 42px);
-      font-weight: 700;
-      letter-spacing: -1px;
-      margin-bottom: 12px;
-    }
-
-    .work-with-us-box p {
-      font-size: clamp(15px, 1.5vw, 18px);
-      color: rgba(0,0,0,0.65);
-      margin: 0 0 24px;
-    }
-
-    .work-with-us-link {
-      display: inline-block;
-      font-size: clamp(16px, 1.8vw, 20px);
-      font-weight: 700;
-      color: black;
-      text-decoration: none;
-      border-bottom: 2px solid rgba(0,0,0,0.25);
-      padding-bottom: 2px;
-      transition: border-color 0.2s ease;
-    }
-
-    .work-with-us-link:hover { border-color: black; }
-
-    .work-with-us-divider {
-      font-size: clamp(15px, 1.5vw, 18px);
-      color: rgba(0,0,0,0.4);
-      margin: 28px 0 16px;
-    }
-
-    /* 18-25 BOTTOM SECTION */
-    .genz-section {
-      background: black;
-      color: white;
-      text-align: center;
-      padding: 80px 24px 120px;
-    }
-
-    .genz-section h2 {
-      font-size: clamp(36px, 6vw, 72px);
-      font-weight: 700;
-      letter-spacing: -2px;
-      line-height: 1;
-      margin: 0 0 20px;
-    }
-
-    .genz-section p {
-      font-size: clamp(16px, 1.8vw, 20px);
-      color: rgba(255,255,255,0.7);
-      max-width: 480px;
-      margin: 0 auto 36px;
-      line-height: 1.5;
-    }
-
-    .genz-section input[type="email"] {
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.3);
-      color: white;
-    }
-
-    .genz-section input[type="email"]::placeholder { color: rgba(255,255,255,0.4); }
-
-    .genz-section button[type="submit"] {
-      background: white;
-      color: black;
-    }
-
-    form {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    input[type="email"] {
-      padding: 14px 16px;
-      font-size: 16px;
-      font-family: inherit;
-      border: 1px solid rgba(0,0,0,0.2);
-      border-radius: 10px;
-      width: 260px;
-      background: rgba(255,255,255,0.35);
-      outline: none;
-    }
-
-    button[type="submit"] {
-      padding: 14px 18px;
-      font-size: 16px;
-      font-family: inherit;
-      border: none;
-      border-radius: 10px;
-      background: black;
-      color: white;
-      cursor: pointer;
-    }
-
-    /* FOOTER */
-    .footer {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 13px;
-      color: rgba(0,0,0,0.6);
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      white-space: nowrap;
-      transition: color 0.3s ease;
-    }
-
-    .footer-link {
-      transition: color 0.3s ease;
-    }
-
-    .dot { opacity: 0.35; }
-
-    .footer-link {
-      color: rgba(0,0,0,0.75);
-      text-decoration: none;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GenView | Shaping Britain for those who will inherit it</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Policy for the next generation. GenView publishes research on the decisions that will define Britain for years to come." />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="canonical" href="https://genview.uk/gv-x7k4nq.html" />
+<meta property="og:title" content="GenView – Shaping Britain for those who will inherit it" />
+<meta property="og:description" content="Policy for the next generation. GenView publishes research on the decisions that will define Britain for years to come." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://genview.uk/gv-x7k4nq.html" />
+<meta property="og:image" content="https://genview.uk/preview-og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="627" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="GenView – Shaping Britain for those who will inherit it" />
+<meta name="twitter:description" content="Policy for the next generation. GenView publishes research on the decisions that will define Britain for years to come." />
+<meta name="twitter:image" content="https://genview.uk/preview-og.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=League+Spartan:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --mint:#ADEBB3;      /* brand base */
+    --mint-deep:#9BDFA2; /* one tonal step down, for depth */
+    --paper:#E3F6E5;     /* cards and panels */
+    --char:#2C2C2C;      /* text */
+    --char-soft:#4A4A4A; /* secondary text, 7.6:1 on mint */
+    --rule:rgba(44,44,44,.18);
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:68px}
+  body{margin:0;background:var(--mint);color:var(--char);font:400 18px/1.6 'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.wordmark,.q-text,.name{font-family:'League Spartan',sans-serif}
+  a{color:var(--char)}
+  :focus-visible{outline:2px solid var(--char);outline-offset:3px;border-radius:4px}
+  .container{max-width:var(--max);margin:0 auto;padding:0 32px}
+  @media (max-width:640px){.container{padding:0 20px}}
+
+  /* Header */
+  .site-header{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .3s ease, border-color .3s ease;border-bottom:1px solid transparent}
+  .site-header.scrolled{background:rgba(173,235,179,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom-color:var(--rule)}
+  .site-header .container{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .wordmark{line-height:1;font-weight:800;font-size:1.35rem;text-decoration:none;opacity:0;transition:opacity .3s ease}
+  .site-header.scrolled .wordmark{opacity:1}
+  .vw{position:relative;display:inline-block;padding:0 .12em}
+  .vw::before,.vw::after{content:"";position:absolute;width:.26em;height:.26em;border:.07em solid currentColor}
+  .vw::before{left:-.02em;top:-.1em;border-right:0;border-bottom:0}
+  .vw::after{right:.01em;bottom:.11em;border-left:0;border-top:0}
+  .site-header .vw::before,.site-header .vw::after,footer .vw::before,footer .vw::after{box-sizing:border-box;width:.33em;height:.33em;border-width:max(.07em,2px)}
+  .header-actions{display:flex;align-items:center;gap:20px}
+  .aa{min-width:44px;height:36px;padding:0 12px;border:1px solid var(--rule);border-radius:18px;background:transparent;font:500 14px 'DM Sans';color:var(--char);cursor:pointer}
+  .aa[aria-pressed="true"]{background:var(--char);color:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:0;border-radius:10px;background:var(--char);color:#fff;font:500 16px 'DM Sans';text-decoration:none;cursor:pointer;transition:transform .15s ease, background .15s ease}
+  .btn:hover{background:#000}
+  .btn:active{transform:translateY(1px)}
+  .btn-sm{min-height:36px;padding:0 16px;font-size:14px;border-radius:18px}
+
+  /* Hero */
+  .hero{min-height:92vh;min-height:92svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 20px 96px;position:relative}
+  .hero h1{font-weight:800;font-size:clamp(3.75rem,12vw,8rem);line-height:1;margin:0 0 1.7rem}
+  .strap{font-family:'League Spartan';font-weight:500;font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.2;margin:0;white-space:nowrap}
+  @media (max-width:560px){.strap{white-space:normal;text-wrap:balance}}
+  .hero > h1,.hero > .strap{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+  .hero > .strap{animation-duration:1.2s;animation-delay:1s}
+  .arrow{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);width:44px;height:44px;display:grid;place-items:center;animation:fadein .8s ease 2.4s both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+
+  /* Sections */
+  section{padding:120px 0}
+  @media (max-width:760px){section{padding:80px 0}}
+  .band{background:var(--mint-deep)}
+  h2{font-weight:700;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1.05;margin:0;text-wrap:balance}
+  /* Supporting sections: quieter headings, tighter spacing */
+  .minor{padding:80px 0}
+  .minor h2{font-size:clamp(1.35rem,2vw,1.6rem);font-weight:700}
+  .minor + .minor{padding-top:0}
+  .minor .inner{padding-top:28px;background:linear-gradient(var(--char),var(--char)) no-repeat 32px 0/calc(100% - 64px) 1px}
+  @media (max-width:640px){.minor .inner{background-position:20px 0;background-size:calc(100% - 40px) 1px}}
+  @media (max-width:760px){.minor{padding:56px 0}}
+  .split{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:start}
+  @media (max-width:860px){.split{grid-template-columns:1fr;gap:24px}}
+  .lead{font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.6;margin:0;max-width:52ch;text-wrap:pretty}
+  .lead + .lead{margin-top:1rem}
+
+  /* Questions */
+  .q-topic{font-size:15px;font-weight:500;color:var(--char-soft)}
+  .q-text{font-weight:500;font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.2}
+
+  .status{display:flex;align-items:center;gap:10px;margin-top:28px;font-size:16px;color:var(--char-soft)}
+  .status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--char);flex:none}
+
+  /* Full-screen cards */
+  .screen .arrow{animation:none}
+  .arrow-flow{position:static;transform:none;margin:48px auto 0}
+  .minor{position:relative}
+  .screen{position:relative;padding-bottom:104px!important}
+  html{scroll-snap-type:y proximity}
+  .hero,.screen,.minor,.cta{scroll-snap-align:start}
+  .screen{min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);display:flex;flex-direction:column;justify-content:center;padding:96px 0 72px}
+  .screen > .container{width:100%}
+  #how .champ{font-size:clamp(2.4rem,5.5vw,4.5rem)!important;max-width:20ch;line-height:1.05}
+  #how .process{margin-top:72px;gap:32px}
+  #how .process h3{font-size:clamp(1.4rem,2.2vw,1.8rem)}
+  #how .process p{font-size:18px;max-width:30ch}
+  #how .process .arr svg{width:44px;height:44px}
+  #how .process .arr{height:2.4rem}
+  @media (max-width:860px){.screen{padding:88px 0 56px}#how .process{margin-top:40px}#how .process .arr svg{width:32px;height:32px}}
+  /* Approach */
+  .champ{font-size:clamp(1.6rem,3vw,2.4rem)!important;max-width:22ch}
+  .process{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:24px;align-items:start}
+  .process h3{font-size:1.2rem;font-weight:700;margin:0 0 .35rem}
+  .process p{font-size:17px;margin:0}
+  .process .arr{display:grid;place-items:center;height:1.9rem;color:var(--char)}
+  @media (max-width:860px){.process{grid-template-columns:1fr;gap:12px}.process .arr svg{transform:rotate(90deg)}.process .arr{justify-content:start;height:auto}}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:28px}
+  .pillars h3{font-size:1.1rem;font-weight:700;margin:0 0 .35rem}
+  .pillars p{font-size:17px}
+  .pillars p{margin:0;color:var(--char)}
+  @media (max-width:860px){.pillars{grid-template-columns:1fr;gap:28px;margin-top:40px}}
+
+  /* Who we are */
+  .profile{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-top:28px}
+  .profile img{width:104px;height:104px;border-radius:50%;object-fit:cover;background:var(--mint)}
+  .name{display:inline-block;font-weight:700;font-size:1.25rem;text-decoration:none}
+  .name:hover{text-decoration:underline}
+  .role{display:block;color:var(--char-soft);font-size:16px;margin:2px 0 14px}
+  .profile p{margin:0;max-width:60ch}
+  .profile p+p{margin-top:.9em}
+  @media (max-width:640px){.profile{grid-template-columns:1fr;gap:16px}.profile img{width:88px;height:88px}}
+
+  /* Get involved */
+  .cards{display:grid;grid-template-columns:1fr;gap:24px;margin-top:56px}
+  .card#stay{min-height:0;display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:center;padding:40px 48px}
+  .card#stay h3,.card#stay>p{grid-column:1}
+  .card#stay .actions{grid-column:2;grid-row:1/span 2;margin-top:0}
+  @media (max-width:860px){.card#stay{display:flex;flex-direction:column;padding:32px}.card#stay .actions{margin-top:auto}}
+  @media (max-width:760px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--paper);border-radius:16px;padding:32px;display:flex;flex-direction:column;min-height:260px}
+  .card h3{font-size:1.4rem;font-weight:700;margin:0 0 .5rem}
+  .card p{margin:0 0 24px}
+  .card .actions{margin-top:auto}
+  .cta{background:var(--mint-deep);color:var(--char);padding:112px 0 72px}
+  .cta h2,.cta .lead{color:var(--char)}
+  .cta .card{background:var(--paper);color:var(--char)}
+  .cta .card a:not(.btn){color:var(--char)}
+  .cta .card .btn{color:#fff}
+  .cta .card :focus-visible{outline-color:var(--char)}
+  body.dyslexic .cta{background:var(--mint-deep)}
+  .alt{display:block;margin-top:12px;font-size:15px;color:var(--char-soft)}
+  label{display:block;font-size:15px;font-weight:500;margin:0 0 6px}
+  .row{display:flex;gap:10px}
+  @media (max-width:480px){.row{flex-direction:column}.row .btn{width:100%}}
+  input[type=email]{flex:1;min-width:0;min-height:44px;padding:10px 14px;border:1.5px solid var(--char);border-radius:10px;background:#fff;font:16px 'DM Sans';color:var(--char)}
+  .consent{font-size:14px;color:var(--char-soft);margin:12px 0 0}
+  .form-error{color:#8a1c1c;font-size:15px;font-weight:500;margin-top:8px}
+  .form-success{font-weight:500}
+  [hidden]{display:none!important}
+
+  /* Footer */
+  footer{background:var(--mint-deep);color:var(--char);padding:0 0 48px;font-size:15px}
+  footer > .container{position:relative;padding-top:40px}
+  footer > .container::before{content:"";position:absolute;top:0;left:32px;right:32px;border-top:1px solid rgba(44,44,44,.3)}
+  @media (max-width:640px){footer > .container::before{left:20px;right:20px}}
+  footer a{color:var(--char)}
+  footer .container{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-start;justify-content:space-between}
+  footer .wordmark{opacity:1;font-size:1.6rem}
+  footer .tag{margin:6px 0 0;font-size:15px;opacity:.85}
+  footer nav{display:flex;flex-wrap:wrap;gap:8px 28px;padding-top:8px}
+  footer nav a{text-decoration:none}
+  footer nav a:hover{text-decoration:underline}
+  footer .legal{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:32px;padding-top:20px;border-top:1px solid rgba(44,44,44,.3);font-size:14px;opacity:.85}
+  body.dyslexic footer{background:var(--mint-deep)}
+
+  /* Dyslexia mode */
+  @font-face{font-family:'OpenDyslexic';src:url('https://cdn.jsdelivr.net/npm/opendyslexic@latest/OpenDyslexic-Regular.otf') format('opentype');font-weight:normal}
+  @font-face{font-family:'OpenDyslexic';src:url('https://cdn.jsdelivr.net/npm/opendyslexic@latest/OpenDyslexic-Bold.otf') format('opentype');font-weight:bold}
+  body.dyslexic, body.dyslexic h1, body.dyslexic h2, body.dyslexic h3, body.dyslexic .strap, body.dyslexic .q-text, body.dyslexic .wordmark, body.dyslexic .name, body.dyslexic .btn, body.dyslexic input{font-family:'OpenDyslexic',sans-serif;letter-spacing:.05em;word-spacing:.1em}
+  body.dyslexic{background-color:#f8f3e3}
+  body.dyslexic .band{background:#efe8d2}
+  body.dyslexic .site-header.scrolled{background:rgba(248,243,227,.92)}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;scroll-snap-type:none}
+    .hero > h1,.hero > .strap,.arrow{animation:none}
+  }
+</style>
 </head>
 <body>
-
-  <button id="dyslexia-toggle" aria-pressed="false" title="Toggle dyslexia-friendly reading mode">Aa</button>
-
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-brand">GenView</div>
-    <h1>Gen Z has opinions.<br>Time you heard them.</h1>
-    <button class="scroll-hint" aria-label="Scroll down"
-      onclick="window.scrollTo({top: window.innerHeight, behavior: 'smooth'})">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="6 9 12 15 18 9"></polyline>
-      </svg>
-    </button>
+<header class="site-header" id="top">
+  <div class="container">
+    <a class="wordmark" href="#top" aria-label="GenView home">Gen<span class="vw">View</span></a>
+    <div class="header-actions">
+      <button id="dyslexia-toggle" class="aa" aria-pressed="false" title="Toggle dyslexia-friendly reading mode">Aa</button>
+      <a class="btn btn-sm" href="#stay">Get updates</a>
+    </div>
   </div>
+</header>
 
-  <!-- STAT -->
-  <div id="stat-section" style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px 24px; opacity: 0; transition: opacity 1.4s ease;">
-    <div style="max-width: 780px;">
-      <div style="font-size: clamp(28px, 4.5vw, 58px); font-weight: 700; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 20px;">90% of UK Gen Z expect brands to demonstrate genuine purpose beyond profit.</div>
-      <div style="font-size: 13px; color: rgba(0,0,0,0.45);">Dentsu UK, 2024</div>
+<div class="hero">
+  <h1>Gen<span class="vw">View</span></h1>
+  <p class="strap">Shaping Britain for those who will inherit it.</p>
+  <a class="arrow" href="#how" aria-label="Scroll down">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </a>
+</div>
+
+<main>
+  <section id="how" class="screen">
+    <div class="container">
+      <h2 class="champ">GenView champions policy for the next generation.</h2>
+      <ol class="process">
+        <li><h3>Research</h3><p>We publish research on what the decisions made today mean for those who will live with the consequences.</p></li>
+        <li class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></li>
+        <li><h3>Convene</h3><p>We bring decision-makers face to face with those their choices will affect long after they've left office.</p></li>
+        <li class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></li>
+        <li><h3>Make the case</h3><p>We take the argument to the country.</p></li>
+      </ol>
     </div>
-    <button class="scroll-hint" style="margin-top: 60px;" aria-label="Scroll down"
-      onclick="document.querySelector('.wrap').scrollIntoView({behavior: 'smooth'})">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="6 9 12 15 18 9"></polyline>
-      </svg>
-    </button>
-  </div>
+  <a class="arrow" href="#who" aria-label="Scroll down">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </section>
 
-  <!-- PANELS -->
-  <div class="wrap">
-    <div style="font-size: clamp(32px, 5vw, 64px); font-weight: 700; letter-spacing: -1.5px; text-align: center; margin-bottom: 16px;">GenView</div>
-    <p class="panels-intro">Gen Z insight and strategy for organisations that mean it.</p>
-
-    <div class="panel" id="panel-1" style="border-top: none;">
-      <button class="panel-trigger" onclick="togglePanel('panel-1')" aria-expanded="false">
-        <span class="panel-trigger-label">What we do</span>
-        <svg class="panel-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-      </button>
-      <div class="panel-body">
-        <div class="panel-body-inner">
-          <p>GenView runs a standing panel of paid, committed Gen Z participants – and uses in-depth qualitative research, not mass surveys, to get to the bottom of how young people actually think, feel, and consume. It's insight you can't get from surveys.</p>
-          <p>Most research tells you what young people say. GenView tells you why, and what's coming next.</p>
+  <section id="who" class="minor">
+    <div class="container inner">
+      <h2>Who we are</h2>
+      <div class="profile">
+        <img src="https://genview.uk/luke.jpg" alt="Luke Hall, Director of GenView" width="140" height="140">
+        <div>
+          <a class="name" href="https://www.linkedin.com/in/luke-daniel-hall" target="_blank" rel="noopener noreferrer">Luke Hall</a>
+          <span class="role">Director, GenView</span>
+          <p>Luke currently works in Parliament and has held roles across industry and the third sector. His focus is decoding the decisions that will define Britain for those who will inherit it. He is currently writing GenView's flagship publication, <strong>What We Leave Them</strong>: <em>How those in power can govern for the Britain young people will inherit</em> (working title).</p>
+          <p>He is an adviser to a national children's charity and previously chaired a youth-led campaign that worked with governments, businesses and international organisations.</p>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="panel" id="panel-2">
-      <button class="panel-trigger" onclick="togglePanel('panel-2')" aria-expanded="false">
-        <span class="panel-trigger-label">Why it matters</span>
-        <svg class="panel-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-      </button>
-      <div class="panel-body">
-        <div class="panel-body-inner">
-          <p>The UK Government co-produced its National Youth Strategy directly with young people for the first time in history. Accountability to Gen Z is no longer just good practice – it's a growing expectation of organisations that do good.</p>
-        </div>
+  <section id="get-involved" class="cta">
+    <div class="container">
+      <div class="split">
+        <h2>Get involved</h2>
+        <p class="lead">Be part of it from the start.</p>
       </div>
-    </div>
-
-    <div class="panel" id="panel-3">
-      <button class="panel-trigger" onclick="togglePanel('panel-3')" aria-expanded="false">
-        <span class="panel-trigger-label">Who we work with</span>
-        <svg class="panel-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-      </button>
-      <div class="panel-body">
-        <div class="panel-body-inner">
-          <p>GenView works with brands, organisations, and marketing teams across any sector where getting Gen Z right is non-negotiable. From FMCG to financial services, tech to entertainment – anyone who can't afford to get young people wrong.</p>
-          <p>We also work with charities, foundations, and policy teams who need to understand and authentically engage with young people.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel" id="panel-4">
-      <button class="panel-trigger" onclick="togglePanel('panel-4')" aria-expanded="false">
-        <span class="panel-trigger-label">Why GenView</span>
-        <svg class="panel-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-      </button>
-      <div class="panel-body">
-        <div class="panel-body-inner">
-          <div class="founder-block">
-            <img src="luke.jpg" alt="Luke Hall, Founder of GenView" class="founder-photo">
-            <div>
-              <a href="https://www.linkedin.com/in/luke-daniel-hall" target="_blank" rel="noopener noreferrer" class="founder-name" style="color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(0,0,0,0.3);">Luke Hall</a>
-              <div class="founder-role">Founder, GenView</div>
-            </div>
+      <div class="cards">
+        <div class="card" id="stay">
+          <h3>Stay in touch</h3>
+          <p>A short note when we publish, and first invitations to our events.</p>
+          <div class="actions">
+            <form id="form-card" novalidate>
+              <input type="hidden" name="source" value="card">
+              <label for="email-card">Email address</label>
+              <div class="row">
+                <input id="email-card" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="name@example.com" required>
+                <button class="btn" type="submit">Get updates</button>
+              </div>
+              <div class="form-error" id="error-card" role="alert" hidden>Enter an email address like name@example.com</div>
+              <p class="consent">By signing up you agree to receive email updates from GenView. See our <a href="privacy.html">privacy policy</a>.</p>
+            </form>
+            <div role="status" id="success-card" class="form-success" hidden>Thanks – you're signed up.</div>
           </div>
-          <p>Most Gen Z insight comes from the outside looking in. GenView's founder has spent years embedded in the policy, advocacy, and institutional worlds that actually shape how young people live – from policymakers in the House of Commons to speaking at international fora such as UNICEF and consumer business summits. That's a different kind of intelligence.</p>
-          <p>The combination no competitor has built: a standing panel, in-depth co-design, and a closed loop with every young person involved – making the research richer, the data more honest, and the insight more reliable.</p>
         </div>
       </div>
     </div>
+  </section>
+</main>
 
-    <!-- CTA PANELS -->
-    <div class="work-with-us-box">
-      <div class="work-with-us-title">Work with us</div>
-      <p>Get in touch to talk about what GenView can do for your team.</p>
-      <a href="mailto:hello@genview.uk?subject=GenView Enquiry" class="work-with-us-link">Contact us →</a>
-      <div class="work-with-us-divider">Or sign up to receive GenView's insights direct to your inbox.</div>
-      <form id="form-org">
-        <input type="hidden" name="source" value="organisation">
-        <input type="email" name="email" placeholder="Enter your email" required />
-        <button type="submit">Submit</button>
-      </form>
-      <div id="success-org" style="display:none; margin-top:16px; font-size:15px; color:rgba(0,0,0,0.65);">Success. We'll be in touch.</div>
+<footer>
+  <div class="container">
+    <div>
+      <a class="wordmark" href="#top" aria-label="GenView">Gen<span class="vw">View</span></a>
+      <p class="tag">Shaping Britain for those who will inherit it.</p>
     </div>
-
+    <nav aria-label="Footer">
+      <a href="https://www.linkedin.com/company/112609480/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.instagram.com/genviewuk/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:hello@genview.uk">hello@genview.uk</a>
+    </nav>
+    <div class="legal">
+      <span>© 2026 GenView</span>
+    </div>
   </div>
-
-  <!-- 18-25 SECTION -->
-  <div class="genz-section">
-    <h2>Are you 18–25?</h2>
-    <p>Want to get paid for your opinions, and shape the organisations that you interact with every day?</p>
-    <form id="form-panel">
-      <input type="hidden" name="source" value="panel">
-      <input type="email" name="email" placeholder="Enter your email" required />
-      <button type="submit">Join the waitlist</button>
-    </form>
-    <div id="success-panel" style="display:none; margin-top:16px; font-size:15px; color:rgba(255,255,255,0.7);">You're on the list. We'll be in touch.</div>
-  </div>
-
-  <!-- FOOTER -->
-  <div class="footer">
-    <a href="https://www.linkedin.com/company/112609480/" target="_blank" class="footer-link">LinkedIn</a>
-    <span class="dot">•</span>
-    <a href="https://www.instagram.com/genviewuk/" target="_blank" class="footer-link">Instagram</a>
-    <span class="dot">•</span>
-    <a href="privacy.html" class="footer-link">Privacy Policy</a>
-  </div>
+</footer>
 
 <script>
+  document.documentElement.classList.add('js');
+
+  // Header: show wordmark and background once past the hero
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > window.innerHeight * 0.6);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Sign-up form
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyQBHndjjEp-2qAPYGcVpNUHglOpEFJNtSbEkHs6CS32vU5wOG9wKC4CSMKYyIv8kfH/exec";
-
-  async function submitForm(formId, successId) {
+  function setupForm(formId, successId, errorId) {
     const form = document.getElementById(formId);
-    const success = document.getElementById(successId);
-    form.addEventListener("submit", async function(e) {
+    if (!form) return;
+    const successEl = document.getElementById(successId);
+    const errorEl = document.getElementById(errorId);
+    const input = form.querySelector('input[type="email"]');
+    form.addEventListener('submit', async function(e) {
       e.preventDefault();
-      const formData = new FormData(form);
+      if (!input.value || !input.checkValidity()) { errorEl.hidden = false; input.focus(); return; }
+      errorEl.hidden = true;
       try {
-        await fetch(SCRIPT_URL, { method: "POST", body: formData, mode: "no-cors" });
-        form.style.display = "none";
-        success.style.display = "block";
-        setTimeout(() => {
-          form.style.display = "flex";
-          success.style.display = "none";
-          form.reset();
-        }, 5000);
-      } catch (err) {
-        alert("Something went wrong. Please try again.");
-      }
+        await fetch(SCRIPT_URL, { method: 'POST', body: new FormData(form), mode: 'no-cors' });
+        form.hidden = true; successEl.hidden = false;
+      } catch (_) { errorEl.hidden = false; }
     });
+    input.addEventListener('input', function() { if (!errorEl.hidden) errorEl.hidden = true; });
   }
+  setupForm('form-card', 'success-card', 'error-card');
 
-  submitForm("form-org", "success-org");
-  submitForm("form-panel", "success-panel");
-
-  // Dyslexia toggle
-  const toggle = document.getElementById("dyslexia-toggle");
-  if (localStorage.getItem("dyslexic") === "true") {
-    document.body.classList.add("dyslexic");
-    toggle.setAttribute("aria-pressed", "true");
-  }
-  toggle.addEventListener("click", function() {
-    const isOn = document.body.classList.toggle("dyslexic");
-    toggle.setAttribute("aria-pressed", isOn ? "true" : "false");
-    localStorage.setItem("dyslexic", isOn);
+  // Dyslexia-friendly mode
+  const toggle = document.getElementById('dyslexia-toggle');
+  try { if (localStorage.getItem('dyslexic') === 'true') { document.body.classList.add('dyslexic'); toggle.setAttribute('aria-pressed', 'true'); } } catch (_) {}
+  toggle.addEventListener('click', function() {
+    const isOn = document.body.classList.toggle('dyslexic');
+    toggle.setAttribute('aria-pressed', String(isOn));
+    try { localStorage.setItem('dyslexic', String(isOn)); } catch (_) {}
   });
-
-  // Footer turns white over black 18-25 section
-  const footer = document.querySelector('.footer');
-  // Fade in stat when it enters view
-  const statSection = document.getElementById("stat-section");
-  const statObserver = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        statSection.style.opacity = "1";
-        statObserver.disconnect();
-      }
-    });
-  }, { threshold: 0.3 });
-  statObserver.observe(statSection);
-
-  const genzSection = document.querySelector('.genz-section');
-
-  const footerObserver = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        footer.style.color = 'rgba(255,255,255,0.7)';
-        footer.querySelectorAll('.footer-link').forEach(a => a.style.color = 'rgba(255,255,255,0.9)');
-      } else {
-        footer.style.color = 'rgba(0,0,0,0.6)';
-        footer.querySelectorAll('.footer-link').forEach(a => a.style.color = 'rgba(0,0,0,0.75)');
-      }
-    });
-  }, { threshold: 0.1 });
-
-  footerObserver.observe(genzSection);
-
-  function togglePanel(id) {
-    const panel = document.getElementById(id);
-    const btn = panel.querySelector('.panel-trigger');
-    const isOpen = panel.classList.contains('open');
-
-    // Close all panels
-    document.querySelectorAll('.panel').forEach(p => {
-      p.classList.remove('open');
-      p.querySelector('.panel-trigger').setAttribute('aria-expanded', 'false');
-    });
-
-    // Open clicked one if it was closed
-    if (!isOpen) {
-      panel.classList.add('open');
-      btn.setAttribute('aria-expanded', 'true');
-    }
-  }
 </script>
-
 </body>
 </html>
